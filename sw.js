@@ -1,4 +1,4 @@
-const CACHE='90day-v5';
+const CACHE='90day-v7';
 const ASSETS=['.','index.html','manifest.webmanifest','icon.png'];
 self.addEventListener('install',e=>{
   self.skipWaiting();

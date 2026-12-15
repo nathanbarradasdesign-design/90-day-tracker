@@ -102,8 +102,8 @@ textarea{width:100%;min-height:78px;resize:vertical;font-size:14px;line-height:1
 </head>
 <body>
 <header>
-  <div class="eyebrow">Consistency &gt; intensity · 2&times;/week + mobility</div>
-  <h1>90-DAY<br><span>BLOCK</span></h1>
+  <div class="eyebrow">Full body 3&times;/week · deficit · 150g protein</div>
+  <h1>THE<br><span>RESET</span></h1>
   <div class="range" id="range"></div>
   <div class="phase" id="phase"></div>
 </header>
@@ -165,35 +165,30 @@ textarea{width:100%;min-height:78px;resize:vertical;font-size:14px;line-height:1
 </div>
 
 <script>
-const FIRST=new Date(2026,5,10), END=new Date(2026,8,13), KEY='fitness-90day';
+const FIRST=new Date(2026,11,16), END=new Date(2027,0,31), KEY='fitness-90day';
 let DATA={sessions:{},metrics:[],checkins:{},lifts:{}}, CUR=null;
-const WARMUP=["Cat-cow x8","World's greatest stretch x4/side","90/90 hip switches x6","Thoracic rotations x6/side","Bodyweight squats x10"];
-const COOLDOWN=["Couch stretch 30s/side","Thread-the-needle x5/side","Seated hamstring stretch 30s/side","Child's pose 30s"];
+const WARMUP=["Cat-cow x8","90/90 hip switches x6","World's greatest stretch x4/side","Band pull-aparts x15","1-2 ramp-up sets"];
+const COOLDOWN=["Couch stretch 30s/side","Doorway pec stretch 30s/side","Child's pose 30s"];
 const WORKOUTS={
-  A:{name:"Lower / Push", focus:"Squat pattern + pressing", blocks:[
-    {title:"Superset 1 · 3 rounds", ex:[["Goblet squat","x10"],["DB / machine chest press","x10"]]},
-    {title:"Superset 2 · 3 rounds", ex:[["Lat pulldown","x10"],["DB Romanian deadlift","x10"]]},
-    {title:"Finisher · 2 rounds", ex:[["Dead bug","x8/side"],["Side plank","20s/side"]]}
-  ]},
-  B:{name:"Hinge / Pull", focus:"Hinge pattern + rowing", blocks:[
-    {title:"Superset 1 · 3 rounds", ex:[["DB reverse lunge","x8/leg"],["Seated row","x10"]]},
-    {title:"Superset 2 · 3 rounds", ex:[["DB shoulder press","x10"],["Hip thrust / glute bridge","x12"]]},
-    {title:"Finisher · 2 rounds", ex:[["Pallof press","x10/side"],["Plank","30s"]]}
-  ]},
-  C:{name:"Posture / Mobility", focus:"Un-hunch the desk damage · moderate", bonus:true,
-    warmLabel:"Phase 1 · Unlock", coolLabel:"Phase 3 · Open & reset",
-    warmup:["Cat-cow x8","Open-book thoracic rotations x6/side","Quadruped thread-the-needle x6/side","Wall angels x10","Doorway chest stretch 30s x2"],
-    cooldown:["Kneeling hip flexor stretch 30s/side","Thread-the-needle x5/side","Standing forward fold 30s","Child's pose 30s","Stand tall — 5 breaths, set posture"],
-    blocks:[
-      {title:"Phase 2 · Strengthen — 2-3 rounds", ex:[["Prone cobra hold","30s"],["Prone Y-T-W raises","x8 each"],["Glute bridge (2s pause)","x12"],["Bird-dog","x8/side"],["Dead bug","x8/side"],["Band pull-aparts / wall angels","x12"],["Side plank","25s/side"],["Chin tucks","x10"]]}
-    ]}
+  A:{name:"Full Body A", focus:"Squat · incline · pulldown",
+    warmup:WARMUP, cooldown:COOLDOWN,
+    blocks:[{title:"Training · 90 sec rest", ex:[["Goblet squat","3 x 8-10"],["Incline bench press","3 x 8-10"],["Lat pulldown","3 x 8-10"],["DB lateral raise","3 x 12"],["Swiss ball crunch","3 x 10"]]}]},
+  B:{name:"Full Body B", focus:"RDL · bench · row",
+    note:"<b>Your hinge day.</b> The RDL is here because tight hips and a weak posterior chain from sitting are what drive your back stiffness. Control the lowering — this strengthens the back, it shouldn't strain it.",
+    warmup:["Cat-cow x8","90/90 hip switches x6","Glute bridges x15","Band pull-aparts x15","1-2 ramp-up sets"],
+    cooldown:["Couch stretch 30s/side","Kneeling hip flexor 30s/side","Child's pose 30s"],
+    blocks:[{title:"Training · 90 sec - 2 min rest", ex:[["Romanian deadlift","3 x 8-10"],["DB bench press","3 x 6-8"],["Barbell / chest-supported row","3 x 6-8"],["Military press","3 x 8"],["Hanging knee raise","3 x 10"]]}]},
+  C:{name:"Full Body C", focus:"Lunge · dips · row",
+    warmup:["Cat-cow x8","90/90 hip switches x6","World's greatest stretch x4/side","Scap shrugs x10"],
+    cooldown:["Couch stretch 30s/side","Thread-the-needle x5/side","Child's pose 30s"],
+    blocks:[{title:"Training · 90 sec rest", ex:[["Walking lunge","3 x 8-10/side"],["Dips","3 x 8-10"],["Close-grip cable row","3 x 8"],["EZ bar bicep curl","2 x 10"],["Prone cobra hold","3+ min total"]]}]}
 };
-const DAYLBL={A:"SUN · A",B:"WED · B",C:"FRI · C"};
+const DAYLBL={A:"WED · A",B:"FRI · B",C:"SUN · C"};
 function buildSchedule(){const out=[];let d=new Date(FIRST);while(d<=END){const day=d.getDay();
-  if(day===0)out.push({date:new Date(d),type:'A'});else if(day===3)out.push({date:new Date(d),type:'B'});else if(day===5)out.push({date:new Date(d),type:'C'});
+  if(day===3)out.push({date:new Date(d),type:'A'});else if(day===5)out.push({date:new Date(d),type:'B'});else if(day===0)out.push({date:new Date(d),type:'C'});
   d.setDate(d.getDate()+1);}return out;}
 const SCHED=buildSchedule();
-const CORE=SCHED.filter(s=>s.type!=='C');
+const CORE=SCHED.slice();
 function weekOf(date){const base=new Date(FIRST);base.setDate(base.getDate()-base.getDay());return Math.floor((date-base)/(7*864e5))+1;}
 const iso=d=>d.toISOString().slice(0,10);
 const TOTAL_WEEKS=weekOf(END);
@@ -201,11 +196,11 @@ function load(){try{const r=localStorage.getItem(KEY);if(r)DATA=JSON.parse(r);}c
 function save(){try{localStorage.setItem(KEY,JSON.stringify(DATA));}catch(e){console.error(e);}}
 function fmt(d){return d.toLocaleDateString('en-AU',{day:'2-digit',month:'short'});}
 function phaseNote(date,type){
-  if(type==='C')return "<b>Posture work — quality over reps.</b> Shoulder blades into your back pockets, exhale on the effort, don't crank your neck. Bonus session — safe to do as often as you like.";
+  const W=WORKOUTS[type]; if(W&&W.note)return W.note;
   const w=weekOf(date);
-  if(w<=4)return "<b>Weeks 1-4 — groove it.</b> Pick a weight you finish all reps with ~2 left in the tank. Form beats load right now.";
-  if(w<=8)return "<b>Weeks 5-8 — add load.</b> When you hit every rep clean across all rounds, bump the weight next session.";
-  return "<b>Weeks 9-12 — push.</b> Take the last round of each superset close to failure. This is where the muscle shows.";}
+  if(w<=2)return "<b>Weeks 1-2 — re-establish.</b> Coming back from a break: find your working weights again, stop ~2 reps short. Don't chase your old numbers in week one.";
+  if(w<=4)return "<b>Weeks 3-4 — back to load.</b> Hit the top of the rep range on every set → add 2.5kg next session.";
+  return "<b>Weeks 5+ — hold the line.</b> In a deficit the goal is KEEPING strength, not setting PRs. Matching last week's numbers is a win.";}
 function render(){
   document.getElementById('range').textContent=fmt(SCHED[0].date).toUpperCase()+' → '+fmt(END).toUpperCase()+' · '+TOTAL_WEEKS+' WEEKS';
   const today=new Date(),wk=Math.max(1,Math.min(TOTAL_WEEKS,weekOf(today)));
@@ -217,17 +212,15 @@ function render(){
     const row=document.createElement('div');row.className='week';row.innerHTML='<div class="wk-no">W'+w+'</div>';
     ['A','B','C'].forEach(t=>{const s=byWeek[w].find(x=>x.type===t);if(!s){row.innerHTML+='<div></div>';return;}
       const k=iso(s.date),st=DATA.sessions[k]||'',isToday=iso(today)===k,isFuture=s.date>today&&!st;
-      const doneCls=st==='done'?(t==='C'?'donec':'done'):'';
-      const cls=['cell',doneCls,st==='skip'?'skip':'',isToday?'today':'',isFuture?'future':'',t==='C'?'bonus':''].join(' ');
+      const cls=['cell',st==='done'?'done':'',st==='skip'?'skip':'',isToday?'today':'',isFuture?'future':''].join(' ');
       const mk=st==='done'?'✓':st==='skip'?'✕':'○';
       row.innerHTML+='<div class="'+cls+'" onclick="openSession(\''+k+'\')"><div class="meta"><span class="tag">'+DAYLBL[t]+'</span><span class="d">'+fmt(s.date)+'</span></div><span class="mk">'+mk+'</span></div>';});
     wrap.appendChild(row);});
   const doneCore=CORE.filter(s=>DATA.sessions[iso(s.date)]==='done').length;
-  const doneMob=SCHED.filter(s=>s.type==='C'&&DATA.sessions[iso(s.date)]==='done').length;
   document.getElementById('s-done').textContent=doneCore;
   document.getElementById('s-total').textContent='of '+CORE.length;
   document.getElementById('s-streak').textContent=streak();
-  document.getElementById('sch-hint').textContent=doneMob>0?(doneMob+' mobility logged · bonus'):'tap a day → workout + log';
+  document.getElementById('sch-hint').textContent='tap a day → workout + weights';
   renderMetricStats();renderWeekSelect();
 }
 function streak(){let s=0;const today=new Date(),past=CORE.filter(x=>x.date<=today);for(let i=past.length-1;i>=0;i--){if(DATA.sessions[iso(past[i].date)]==='done')s++;else break;}return s;}
@@ -278,13 +271,13 @@ window.setLift=function(k,field,val){
   save();
 };
 window.openSession=function(k){CUR=k;const s=SCHED.find(x=>iso(x.date)===k);if(!s)return;const t=s.type,W=WORKOUTS[t];
-  const dn={A:'SUNDAY',B:'WEDNESDAY',C:'FRIDAY'}[t];
+  const dn={A:'WEDNESDAY',B:'FRIDAY',C:'SUNDAY'}[t];
   document.getElementById('sh-date').textContent=dn+' · '+fmt(s.date).toUpperCase();
   document.getElementById('sh-title').textContent='Session '+t+' — '+W.name;
-  document.getElementById('sh-focus').textContent=W.focus+(t==='C'?'':' · 30 min');
+  document.getElementById('sh-focus').textContent=W.focus+' · 35 min';
   const warm=W.warmup||WARMUP, cool=W.cooldown||COOLDOWN, wl=W.warmLabel||'Warm-up · 4 min', cl=W.coolLabel||'Cool-down · 4 min';
   let body=wblockHtml(wl,warm.map(x=>[x,'']));
-  W.blocks.forEach(b=>body+=wblockHtml(b.title,b.ex,t!=='C'));
+  W.blocks.forEach(b=>body+=wblockHtml(b.title,b.ex,true));
   body+=wblockHtml(cl,cool.map(x=>[x,'']));
   document.getElementById('sh-body').innerHTML='<div class="wnote">'+phaseNote(s.date,t)+'</div>'+body;
   const st=DATA.sessions[k]||'';document.getElementById('sh-done').textContent=st==='done'?'✓ Done':'Mark done';
